@@ -25,6 +25,11 @@ elif trading_experience >= 1 and trading_experience <= 3:
     print("Intermediate Trader.")
 else:
     print("Experienced Trader.")
+    
+    
+total_risk = 0  #keep track of  accumulated risk 
+remaining_risk = 0 #keep track  of draw_down left for the day
+ 
 
 while True:
     print("""
@@ -46,13 +51,19 @@ while True:
         if risk_amount > 250 or risk_amount <= 0:
             print("Trade rejected: Invalid risk amount")
             continue
+        elif total_risk + risk_amount > 500:
+            print("Trade rejected daily limit exit ")
         else:
+            total_risk += risk_amount
             print("Trade risk approved")
         
     elif choice == 2:
         print("View trade history")
     elif choice == 3:
         print("Check remaining daily risk")
+        remaining_risk = 500 - total_risk
+        print(f'You have ${remaining_risk:.2f} for the day ')
+        
     elif choice == 4:
         print("View profit and loss")
     elif choice == 5:
