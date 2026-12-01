@@ -29,7 +29,7 @@ else:
     
 total_risk = 0  #keep track of  accumulated risk 
 remaining_risk = 0 #keep track  of draw_down left for the day
- 
+trade_history = [] #keep track of trade trader enter
 
 while True:
     print("""
@@ -44,7 +44,7 @@ while True:
 
     if choice == 1:
         print("Enter a trade")
-        intrument = input("please enter a instrument: ").upper()
+        instrument = input("please enter a instrument: ").upper()
         direction = input("plese enter a direction: ").lower()
         risk_amount = float(input("please enter a risk"))
         
@@ -56,9 +56,16 @@ while True:
         else:
             total_risk += risk_amount
             print("Trade risk approved")
-        
+             trade = {
+        "instrument": instrument,
+        "direction": direction,
+        "risk_amount": risk_amount
+    }
+        trade_history.append(trade)
     elif choice == 2:
         print("View trade history")
+        for trade in trade_history:
+            print(trade)
     elif choice == 3:
         print("Check remaining daily risk")
         remaining_risk = 500 - total_risk
