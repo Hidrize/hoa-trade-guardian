@@ -1,4 +1,11 @@
-print("WELCOME TO HOATRADES")
+print("""
+==================================================
+               H O A   T R A D E S
+                  TRADE GUARDIAN
+==================================================
+       Trade Smart. Manage Risk. Stay Disciplined.
+==================================================
+""")
 
 names = ["idris", "joe", "doe"]
 
@@ -32,6 +39,9 @@ while True:
 
     if choice == 1:
         print("Enter a trade")
+        input str(("please enter a instrument: "))
+        input str(("plese enter a direction: "))
+        input float(("please enter a risk"))
     elif choice == 2:
         print("View trade history")
     elif choice == 3:
