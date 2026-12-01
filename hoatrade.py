@@ -39,9 +39,16 @@ while True:
 
     if choice == 1:
         print("Enter a trade")
-        input str(("please enter a instrument: "))
-        input str(("plese enter a direction: "))
-        input float(("please enter a risk"))
+        intrument = input("please enter a instrument: ").upper()
+        direction = input("plese enter a direction: ").lower()
+        risk_amount = float(input("please enter a risk"))
+        
+        if risk_amount > 250 or risk_amount <= 0:
+            print("Trade rejected: Invalid risk amount")
+            continue
+        else:
+            print("Trade risk approved")
+        
     elif choice == 2:
         print("View trade history")
     elif choice == 3:
