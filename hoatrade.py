@@ -1,6 +1,6 @@
 print("WELCOME TO HOATRADES")
 
-names = ["idris", "noah", "jasira"]
+names = ["idris", "joe", "doe"]
 
 user_input = input("Enter your name: ").lower()
 
