@@ -56,16 +56,22 @@ while True:
         else:
             total_risk += risk_amount
             print("Trade risk approved")
-             trade = {
+            trade = {
         "instrument": instrument,
         "direction": direction,
         "risk_amount": risk_amount
-    }
+        }
+    
         trade_history.append(trade)
     elif choice == 2:
         print("View trade history")
+        if len(trade_history) == 0:
+            print("No trades recorded yet.")
         for trade in trade_history:
-            print(trade)
+            print(f"Instrument: {trade['instrument']}")
+            print(f"direction: {trade['direction']}")
+            print(f"risk_amount: {trade['risk_amount']:.2f}")
+            print("-" * 35)
     elif choice == 3:
         print("Check remaining daily risk")
         remaining_risk = 500 - total_risk
