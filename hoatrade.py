@@ -1,0 +1,45 @@
+print("WELCOME TO HOATRADES")
+
+names = ["idris", "noah", "jasira"]
+
+user_input = input("Enter your name: ").lower()
+
+if user_input in names:
+    print("Authorized Welcome")
+else:
+    print("Access denied")
+    exit()
+
+trading_experience = int(input("How many years of experience do you have?: "))
+
+if trading_experience < 1:
+    print("Beginner Trader")
+elif trading_experience >= 1 and trading_experience <= 3:
+    print("Intermediate Trader.")
+else:
+    print("Experienced Trader.")
+
+while True:
+    print("""
+    1. Enter a trade
+    2. View trade history
+    3. Check remaining daily risk
+    4. View profit and loss
+    5. Exit
+    """)
+
+    choice = int(input("Select an option: "))
+
+    if choice == 1:
+        print("Enter a trade")
+    elif choice == 2:
+        print("View trade history")
+    elif choice == 3:
+        print("Check remaining daily risk")
+    elif choice == 4:
+        print("View profit and loss")
+    elif choice == 5:
+        print("Thank you for using HOATRADES")
+        break
+    else:
+        print("Invalid option")
