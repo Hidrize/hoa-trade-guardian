@@ -25,6 +25,11 @@ elif trading_experience >= 1 and trading_experience <= 3:
     print("Intermediate Trader.")
 else:
     print("Experienced Trader.")
+    
+    
+total_risk = 0  #keep track of  accumulated risk 
+remaining_risk = 0 #keep track  of draw_down left for the day
+trade_history = [] #keep track of trade trader enter
 
 while True:
     print("""
@@ -39,13 +44,39 @@ while True:
 
     if choice == 1:
         print("Enter a trade")
-        input str(("please enter a instrument: "))
-        input str(("plese enter a direction: "))
-        input float(("please enter a risk"))
+        instrument = input("please enter a instrument: ").upper()
+        direction = input("plese enter a direction: ").lower()
+        risk_amount = float(input("please enter a risk"))
+        
+        if risk_amount > 250 or risk_amount <= 0:
+            print("Trade rejected: Invalid risk amount")
+            continue
+        elif total_risk + risk_amount > 500:
+            print("Trade rejected daily limit exit ")
+        else:
+            total_risk += risk_amount
+            print("Trade risk approved")
+            trade = {
+        "instrument": instrument,
+        "direction": direction,
+        "risk_amount": risk_amount
+        }
+    
+        trade_history.append(trade)
     elif choice == 2:
         print("View trade history")
+        if len(trade_history) == 0:
+            print("No trades recorded yet.")
+        for trade in trade_history:
+            print(f"Instrument: {trade['instrument']}")
+            print(f"direction: {trade['direction']}")
+            print(f"risk_amount: {trade['risk_amount']:.2f}")
+            print("-" * 35)
     elif choice == 3:
         print("Check remaining daily risk")
+        remaining_risk = 500 - total_risk
+        print(f'You have ${remaining_risk:.2f} for the day ')
+        
     elif choice == 4:
         print("View profit and loss")
     elif choice == 5:
