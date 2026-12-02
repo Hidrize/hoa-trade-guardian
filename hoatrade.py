@@ -1,4 +1,102 @@
-print("""
+
+def login(names):
+    user_input = input("Enter your name: ").lower()
+
+    if user_input in names:
+        print("Authorized Welcome")
+    else:
+        print("Access denied")
+        exit()
+
+
+def trader_experience():
+    trading_experience = int(input("How many years of experience do you have?: "))
+
+    if trading_experience < 1:
+        print("Beginner Trader")
+    elif 1 <= trading_experience <= 3:
+        print("Intermediate Trader.")
+    else:
+        print("Experienced Trader.")
+
+
+def view_trade_history(trade_history):
+    print("View trade history")
+
+    if len(trade_history) == 0:
+        print("No trades recorded yet.")
+
+    for trade in trade_history:
+        print(f"Instrument: {trade['instrument']}")
+        print(f"Direction: {trade['direction']}")
+        print(f"Risk amount: {trade['risk_amount']:.2f}")
+        print(f"Profit/Loss: {trade['profit_loss']:.2f}")
+        print("-" * 35)
+
+
+def check_remaining_risk(total_risk):
+    print("Check remaining daily risk")
+
+    remaining_risk = 500 - total_risk
+
+    print(f"You have ${remaining_risk:.2f} for the day")
+
+
+def view_profit_loss(total_profit_loss):
+    print("View profit and loss")
+    print(f"Total profit/loss: ${total_profit_loss:.2f}")
+
+
+def enter_trade(total_risk, total_profit_loss, trade_history):
+    print("Enter a trade")
+
+    instrument = input("Please enter an instrument: ").upper()
+    direction = input("Please enter a direction: ").lower()
+
+    while True:
+        try:
+            risk_amount = float(input("Please enter a risk amount: $"))
+        except ValueError:
+            print("Invalid input. Please enter a valid number for risk amount.")
+            continue
+        break
+
+    if risk_amount > 250 or risk_amount <= 0:
+        print("Trade rejected: Invalid risk amount")
+        return total_risk, total_profit_loss
+
+    elif total_risk + risk_amount > 500:
+        print("Trade rejected: Daily risk limit exceeded")
+        return total_risk, total_profit_loss
+
+    else:
+        while True:
+            try:
+                profit_loss = float(input("Enter your profit or loss for the trade: $"))
+            except ValueError:
+                print("Invalid input. Please enter a valid number for profit/loss.")
+                continue
+            break
+
+        total_risk += risk_amount
+        total_profit_loss += profit_loss
+
+        print("Trade risk approved")
+
+        trade = {
+            "instrument": instrument,
+            "direction": direction,
+            "risk_amount": risk_amount,
+            "profit_loss": profit_loss
+        }
+
+        trade_history.append(trade)
+
+        return total_risk, total_profit_loss
+
+
+def main():
+    print("""
 ==================================================
                H O A   T R A D E S
                   TRADE GUARDIAN
@@ -7,80 +105,49 @@ print("""
 ==================================================
 """)
 
-names = ["idris", "joe", "doe"]
+    names = ["idris", "joe", "doe"]
+    total_risk = 0
+    trade_history = []
+    total_profit_loss = 0
 
-user_input = input("Enter your name: ").lower()
+    login(names)
+    trader_experience()
 
-if user_input in names:
-    print("Authorized Welcome")
-else:
-    print("Access denied")
-    exit()
+    while True:
+        print("""
+        1. Enter a trade
+        2. View trade history
+        3. Check remaining daily risk
+        4. View profit and loss
+        5. Exit
+        """)
 
-trading_experience = int(input("How many years of experience do you have?: "))
-
-if trading_experience < 1:
-    print("Beginner Trader")
-elif trading_experience >= 1 and trading_experience <= 3:
-    print("Intermediate Trader.")
-else:
-    print("Experienced Trader.")
-    
-    
-total_risk = 0  #keep track of  accumulated risk 
-remaining_risk = 0 #keep track  of draw_down left for the day
-trade_history = [] #keep track of trade trader enter
-
-while True:
-    print("""
-    1. Enter a trade
-    2. View trade history
-    3. Check remaining daily risk
-    4. View profit and loss
-    5. Exit
-    """)
-
-    choice = int(input("Select an option: "))
-
-    if choice == 1:
-        print("Enter a trade")
-        instrument = input("please enter a instrument: ").upper()
-        direction = input("plese enter a direction: ").lower()
-        risk_amount = float(input("please enter a risk"))
-        
-        if risk_amount > 250 or risk_amount <= 0:
-            print("Trade rejected: Invalid risk amount")
+        try:
+            choice = int(input("Select an option: "))
+        except ValueError:
+            print("Invalid input. Please enter a number.")
             continue
-        elif total_risk + risk_amount > 500:
-            print("Trade rejected daily limit exit ")
+
+        if choice == 1:
+            total_risk, total_profit_loss = enter_trade(
+                total_risk, total_profit_loss, trade_history
+            )
+
+        elif choice == 2:
+            view_trade_history(trade_history)
+
+        elif choice == 3:
+            check_remaining_risk(total_risk)
+
+        elif choice == 4:
+            view_profit_loss(total_profit_loss)
+
+        elif choice == 5:
+            print("Thank you for using HOATRADES")
+            break
+
         else:
-            total_risk += risk_amount
-            print("Trade risk approved")
-            trade = {
-        "instrument": instrument,
-        "direction": direction,
-        "risk_amount": risk_amount
-        }
-    
-        trade_history.append(trade)
-    elif choice == 2:
-        print("View trade history")
-        if len(trade_history) == 0:
-            print("No trades recorded yet.")
-        for trade in trade_history:
-            print(f"Instrument: {trade['instrument']}")
-            print(f"direction: {trade['direction']}")
-            print(f"risk_amount: {trade['risk_amount']:.2f}")
-            print("-" * 35)
-    elif choice == 3:
-        print("Check remaining daily risk")
-        remaining_risk = 500 - total_risk
-        print(f'You have ${remaining_risk:.2f} for the day ')
-        
-    elif choice == 4:
-        print("View profit and loss")
-    elif choice == 5:
-        print("Thank you for using HOATRADES")
-        break
-    else:
-        print("Invalid option")
+            print("Invalid option")
+
+
+main()
