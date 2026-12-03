@@ -50,7 +50,29 @@ def view_profit_loss(total_profit_loss):
 def enter_trade(total_risk, total_profit_loss, trade_history):
     print("Enter a trade")
 
-    instrument = input("Please enter an instrument: ").upper()
+    valid_instruments = {
+    "MNQ": "Micro Nasdaq",
+    "NQ": "Nasdaq",
+    "GC": "Gold",
+    "SI": "Silver"
+}
+
+    for key,value in valid_instruments.items():
+        print(f'{key} - {value}')
+
+    
+    while True:
+
+        instrument = input("Please enter an instrument: ").upper().strip()
+
+        if instrument in valid_instruments:
+            print("Valid instrument")
+            break
+        else:
+            print("Invalid instruemnt")
+
+            
+
     direction = input("Please enter a direction: ").lower()
 
     while True:
