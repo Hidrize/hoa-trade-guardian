@@ -1,12 +1,17 @@
-
 def login(names):
-    user_input = input("Enter your name: ").lower()
+    while True:
+        username = input("Enter your username to log in or sign up: ").strip().lower()
 
-    if user_input in names:
-        print("Authorized Welcome")
+        if username:
+            break  # Continue once the user enters a username.
+
+        print("Please enter a username.")
+
+    if username in names:
+        print(f"Welcome back, {username}!")
     else:
-        print("Access denied")
-        exit()
+        names.append(username)  # Register the new username.
+        print(f"Account created. Welcome, {username}!")
 
 
 def trader_experience():
@@ -38,7 +43,6 @@ def check_remaining_risk(total_risk):
     print("Check remaining daily risk")
 
     remaining_risk = 500 - total_risk
-
     print(f"You have ${remaining_risk:.2f} for the day")
 
 
@@ -51,27 +55,23 @@ def enter_trade(total_risk, total_profit_loss, trade_history):
     print("Enter a trade")
 
     valid_instruments = {
-    "MNQ": "Micro Nasdaq",
-    "NQ": "Nasdaq",
-    "GC": "Gold",
-    "SI": "Silver"
-}
+        "MNQ": "Micro Nasdaq",
+        "NQ": "Nasdaq",
+        "GC": "Gold",
+        "SI": "Silver",
+    }
 
-    for key,value in valid_instruments.items():
-        print(f'{key} - {value}')
+    for symbol, instrument_name in valid_instruments.items():
+        print(f"{symbol} - {instrument_name}")
 
-    
     while True:
-
-        instrument = input("Please enter an instrument: ").upper().strip()
+        instrument = input("Please enter an instrument: ").strip().upper()
 
         if instrument in valid_instruments:
             print("Valid instrument")
             break
-        else:
-            print("Invalid instruemnt")
 
-            
+        print("Invalid instrument")
 
     direction = input("Please enter a direction: ").lower()
 
@@ -81,40 +81,39 @@ def enter_trade(total_risk, total_profit_loss, trade_history):
         except ValueError:
             print("Invalid input. Please enter a valid number for risk amount.")
             continue
+
         break
 
     if risk_amount > 250 or risk_amount <= 0:
         print("Trade rejected: Invalid risk amount")
         return total_risk, total_profit_loss
 
-    elif total_risk + risk_amount > 500:
+    if total_risk + risk_amount > 500:
         print("Trade rejected: Daily risk limit exceeded")
         return total_risk, total_profit_loss
 
-    else:
-        while True:
-            try:
-                profit_loss = float(input("Enter your profit or loss for the trade: $"))
-            except ValueError:
-                print("Invalid input. Please enter a valid number for profit/loss.")
-                continue
-            break
+    while True:
+        try:
+            profit_loss = float(input("Enter your profit or loss for the trade: $"))
+        except ValueError:
+            print("Invalid input. Please enter a valid number for profit/loss.")
+            continue
 
-        total_risk += risk_amount
-        total_profit_loss += profit_loss
+        break
 
-        print("Trade risk approved")
+    total_risk += risk_amount
+    total_profit_loss += profit_loss
 
-        trade = {
-            "instrument": instrument,
-            "direction": direction,
-            "risk_amount": risk_amount,
-            "profit_loss": profit_loss
-        }
+    trade = {
+        "instrument": instrument,
+        "direction": direction,
+        "risk_amount": risk_amount,
+        "profit_loss": profit_loss,
+    }
+    trade_history.append(trade)
 
-        trade_history.append(trade)
-
-        return total_risk, total_profit_loss
+    print("Trade risk approved")
+    return total_risk, total_profit_loss
 
 
 def main():
@@ -127,12 +126,12 @@ def main():
 ==================================================
 """)
 
-    names = ["idris", "joe", "doe"]
+    names = []  # Store usernames for this run.
     total_risk = 0
     trade_history = []
     total_profit_loss = 0
 
-    login(names)
+    login(names)  # The first input prompt after the welcome banner.
     trader_experience()
 
     while True:
@@ -154,22 +153,18 @@ def main():
             total_risk, total_profit_loss = enter_trade(
                 total_risk, total_profit_loss, trade_history
             )
-
         elif choice == 2:
             view_trade_history(trade_history)
-
         elif choice == 3:
             check_remaining_risk(total_risk)
-
         elif choice == 4:
             view_profit_loss(total_profit_loss)
-
         elif choice == 5:
             print("Thank you for using HOATRADES")
             break
-
         else:
             print("Invalid option")
 
 
-main()
+if __name__ == "__main__":
+    main()
